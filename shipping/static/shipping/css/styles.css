@@ -1,0 +1,135 @@
+:root {
+  --brand-primary: #0d2d62;
+  --brand-secondary: #d32f2f;
+  --surface: #ffffff;
+  --text: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(255,255,255,0.94), rgba(255,255,255,0.94)),
+    url('../images/bg-pattern.svg');
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  background: var(--brand-primary);
+  color: #fff;
+  padding: 0.8rem 0;
+}
+
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+.logo { width: 44px; height: 44px; }
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1rem;
+}
+
+.cta-link {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #fff;
+  border-radius: 6px;
+}
+
+.content { padding: 2rem 0 3rem; }
+
+.hero {
+  background: var(--surface);
+  border-left: 6px solid var(--brand-secondary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.button {
+  display: inline-block;
+  background: var(--brand-secondary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+.track-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.form-input {
+  flex: 1;
+  min-width: 260px;
+  padding: 0.55rem;
+  border: 1px solid #b8c1d3;
+  border-radius: 6px;
+}
+
+.timeline {
+  list-style: none;
+  padding-left: 0;
+}
+
+.timeline li {
+  border-left: 3px solid var(--brand-primary);
+  margin: 0.6rem 0;
+  padding: 0.5rem 0 0.5rem 0.8rem;
+  background: #f7f9fc;
+}
+
+.message.error {
+  background: #fdecea;
+  color: #8a1c1c;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+.site-footer {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
