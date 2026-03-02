@@ -1,0 +1,41 @@
+{% extends 'shipping/base.html' %}
+
+{% block title %}Track Shipment | Parcelforce Worldwide Catalyst{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Track Shipment</h1>
+    <form method="get" class="track-form">
+        {{ form.tracking_number.label_tag }}
+        {{ form.tracking_number }}
+        <button type="submit" class="button">Track</button>
+    </form>
+
+    {% if query and not shipment %}
+        <p class="message error">No shipment found for tracking number <strong>{{ query }}</strong>.</p>
+    {% endif %}
+
+    {% if shipment %}
+        <div class="shipment-summary">
+            <h2>Shipment {{ shipment.tracking_number }}</h2>
+            <p><strong>Status:</strong> {{ shipment.get_current_status_display }}</p>
+            <p><strong>From:</strong> {{ shipment.origin }} <strong>To:</strong> {{ shipment.destination }}</p>
+            {% if shipment.expected_delivery %}
+                <p><strong>Expected delivery:</strong> {{ shipment.expected_delivery }}</p>
+            {% endif %}
+        </div>
+
+        <h3>Tracking Timeline</h3>
+        <ul class="timeline">
+            {% for event in events %}
+                <li>
+                    <p><strong>{{ event.event_time }}</strong> — {{ event.location }}</p>
+                    <p>{{ event.description }}</p>
+                </li>
+            {% empty %}
+                <li>No tracking events have been recorded yet.</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'shipping/base.html' %}
+
+{% block title %}Home | Parcelforce Worldwide Catalyst{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Ship Smarter with Parcelforce Worldwide Catalyst</h1>
+    <p>Reliable domestic and international delivery with real-time shipment visibility.</p>
+    <a class="button" href="{% url 'track_shipment' %}">Track a Shipment</a>
+</section>
+
+<section class="grid">
+    <article class="card">
+        <h2>Express Delivery</h2>
+        <p>Time-definite service options for urgent parcels and documents.</p>
+    </article>
+    <article class="card">
+        <h2>Global Reach</h2>
+        <p>Seamless international shipments with customs-ready workflows.</p>
+    </article>
+    <article class="card">
+        <h2>Live Tracking</h2>
+        <p>Accurate delivery milestones powered by event-based tracking data.</p>
+    </article>
+</section>
+{% endblock %}
